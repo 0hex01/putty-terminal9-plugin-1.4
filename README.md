@@ -46,14 +46,14 @@ standalone app, the patched `putty` binary it embeds, and the bundled
 `localdemo` saved session:
 
 ```sh
-npm i @0hex01/putty-terminal9-plugin-1.4          # project-local
-npm i -g @0hex01/putty-terminal9-plugin-1.4       # puts putty-terminal9 + putty9 on PATH
+npm i @0hex01/putty-terminal9-plugin          # project-local
+npm i -g @0hex01/putty-terminal9-plugin       # puts putty-terminal9 + putty9 on PATH
 ```
 
 Then install the plugin from the package's loader:
 
 ```sh
-plugin "$(npm root -g)/@0hex01/putty-terminal9-plugin-1.4/putty-terminal9.bash"
+plugin "$(npm root -g)/@0hex01/putty-terminal9-plugin/putty-terminal9.bash"
 ```
 
 To install the standalone version, run the .deb installer:

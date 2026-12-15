@@ -1,5 +1,5 @@
 {
-  "name": "@0hex01/putty-terminal9-plugin-1.4",
+  "name": "@0hex01/putty-terminal9-plugin",
   "version": "1.4.0",
   "description": "Real PuTTY embedded in Terminal9 tabs: patched putty binary with the Configuration box and session windows as plugin tabs <https://terminal9.neocities.org/putty.html>",
   "bin": {

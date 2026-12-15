@@ -1085,8 +1085,12 @@ static char *self_pane_leaf(void)
     g_strchomp(cg);
     const char *leaf = strrchr(cg, '/');
     leaf = leaf ? leaf + 1 : cg;
-    char *out = g_str_has_prefix(leaf, "pane-") ? g_strdup(leaf) : NULL;
+    char *out = g_str_has_prefix(leaf, "pane") ? g_strdup(leaf) : NULL;
     g_free(cg);
+    /* cgroup leaves use pane_XXXXXXXX; show the pane name form pane-XXXXXXXX
+       so the title matches the approval popups */
+    if (out && out[4] == '_')
+        out[4] = '-';
     return out;
 }
 
@@ -1152,7 +1156,7 @@ static void spawn_control_shell(Inst *in, GtkWidget *vte)
             g_strchomp(cg);
             const char *leaf = strrchr(cg, '/');
             leaf = leaf ? leaf + 1 : cg;
-            if (g_str_has_prefix(leaf, "pane-"))
+            if (g_str_has_prefix(leaf, "pane"))
                 envv = g_environ_setenv(envv, "TERMINAL9_PANE_HANDOFF",
                                         leaf, TRUE);
         }

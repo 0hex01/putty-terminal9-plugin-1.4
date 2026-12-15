@@ -115,6 +115,11 @@ _terminal9_putty_prepare_module() {
         return 1
     }
     if [[ ! -f $installed_module ]] || ! cmp -s "$module" "$installed_module"; then
+        printf 'PuTTY Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'PuTTY Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         if ! install -Dm755 "$module" "$installed_module"; then
             printf 'PuTTY Terminal: could not install the native plugin to %s.\n' \
                 "$plugin_dir" >&2
@@ -124,6 +129,11 @@ _terminal9_putty_prepare_module() {
     # standalone binary alongside the module (like clientweb's helper)
     local app=$root/putty-terminal9-app installed_app=$plugin_dir/putty-terminal9-app
     if [[ -f $app ]] && ! cmp -s "$app" "$installed_app" 2>/dev/null; then
+        printf 'PuTTY Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'PuTTY Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm755 "$app" "$installed_app" ||
             printf 'PuTTY Terminal: could not update %s.\n' \
                 "$installed_app" >&2
@@ -134,6 +144,11 @@ _terminal9_putty_prepare_module() {
     local installed_putty=$plugin_dir/putty
     if [[ -n $putty_dir && -x $putty_dir/build/putty ]] &&
        ! cmp -s "$putty_dir/build/putty" "$installed_putty" 2>/dev/null; then
+        printf 'PuTTY Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'PuTTY Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm755 "$putty_dir/build/putty" "$installed_putty" ||
             printf 'PuTTY Terminal: could not update %s.\n' \
                 "$installed_putty" >&2
@@ -142,6 +157,11 @@ _terminal9_putty_prepare_module() {
     local installed_bash=$plugin_dir/putty-terminal9.bash
     if [[ -f $root/putty-terminal9.bash ]] && ! cmp -s -- \
             "$root/putty-terminal9.bash" "$installed_bash" 2>/dev/null; then
+        printf 'PuTTY Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'PuTTY Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm600 "$root/putty-terminal9.bash" "$installed_bash" ||
             printf 'PuTTY Terminal: could not update %s.\n' \
                 "$installed_bash" >&2
@@ -150,6 +170,11 @@ _terminal9_putty_prepare_module() {
     if [[ -f $root/test-server.py ]] && ! cmp -s -- \
             "$root/test-server.py" "$plugin_dir/test-server.py" \
             2>/dev/null; then
+        printf 'PuTTY Terminal: installing plugin files requires authentication.\n'
+        if ! sudo -v; then
+            printf 'PuTTY Terminal: plugin installation cancelled.\n' >&2
+            return 1
+        fi
         install -Dm755 "$root/test-server.py" \
             "$plugin_dir/test-server.py" ||
             printf 'PuTTY Terminal: could not update %s/test-server.py.\n' \
@@ -242,6 +267,8 @@ fi
 if [[ ${BASH_SOURCE[0]} == "${0}" ]]; then
     if _terminal9_putty_prepare_module; then
         # keep the loader file itself inside the plugins dir
+        printf 'PuTTY Terminal: installing the plugin requires authentication.\n'
+        sudo -v || exit 1
         install -Dm600 "$0" \
             "${XDG_CONFIG_HOME:-$HOME/.config}/terminal9/plugins/putty-terminal9.bash" ||
             printf 'PuTTY Terminal: could not update the plugin loader.\n' >&2

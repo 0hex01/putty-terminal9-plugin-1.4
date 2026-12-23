@@ -27,6 +27,19 @@ first tab. Keystrokes are forwarded to the embedded plug.
 
 ## Install
 
+### From the tarball
+
+Download and extract the install bundle, then install the plugin in
+Terminal9 by running the `plugin` command inside any Terminal9 pane:
+
+```
+wget https://github.com/0hex01/putty-terminal9-plugin-1.4/raw/main/putty-terminal9-1.4.tar.gz -O putty-terminal9-1.4.tar.gz
+tar -xzf putty-terminal9-1.4.tar.gz
+plugin path/to/putty-terminal9-1.4/putty-terminal9.bash
+```
+
+### From the source tree
+
 Install the plugin in Terminal9 by running the `plugin` command with the
 path to `putty-terminal9.bash` inside any Terminal9 pane:
 

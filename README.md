@@ -36,6 +36,7 @@ Terminal9 by running the `plugin` command inside any Terminal9 pane:
 wget https://github.com/0hex01/putty-terminal9-plugin-1.4/raw/main/putty-terminal9-1.4.tar.gz -O putty-terminal9-1.4.tar.gz
 tar -xzf putty-terminal9-1.4.tar.gz
 plugin path/to/putty-terminal9-1.4/putty-terminal9.bash
+putty            # run the plugin
 ```
 
 The tarball also ships the standalone build — run it straight from the

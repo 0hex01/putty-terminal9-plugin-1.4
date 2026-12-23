@@ -38,6 +38,10 @@ tar -xzf putty-terminal9-1.4.tar.gz
 plugin path/to/putty-terminal9-1.4/putty-terminal9.bash
 ```
 
+The tarball also ships the standalone build — run it straight from the
+extracted directory as `./putty-terminal9-1.4/putty-terminal9-app`
+(the patched PuTTY binary it embeds is `putty-terminal9-1.4/putty/build/putty`).
+
 ### From the source tree
 
 Install the plugin in Terminal9 by running the `plugin` command with the
